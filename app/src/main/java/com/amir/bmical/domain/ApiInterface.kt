@@ -6,12 +6,11 @@ import retrofit2.http.Query
 
 interface ApiInterface {
 
-
     @GET("bmi")
     suspend fun getBmi(
         @Query("age") age: Int,
         @Query("weight") weight: Int,
-        @Query("height") height: Int
+        @Query("height") height: Int,
     ): BmiModel
 
 }
