@@ -1,4 +1,4 @@
-package com.amir.bmical.ui
+package com.amir.bmical.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
@@ -6,12 +6,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.amir.bmical.ui.screens.AgeScreen
+import com.amir.bmical.ui.screens.FinalScreen
 import com.amir.bmical.ui.screens.GenderScreen
+import com.amir.bmical.ui.screens.HeightScreen
 import com.amir.bmical.ui.screens.SplashScreen
-import com.amir.bmical.ui.screens.ageScreen
-import com.amir.bmical.ui.screens.finalScreen
-import com.amir.bmical.ui.screens.heightScreen
-import com.amir.bmical.ui.screens.weightScreen
+import com.amir.bmical.ui.screens.WeightScreen
 
 @Composable
 fun AppNavHost() {
@@ -19,7 +19,7 @@ fun AppNavHost() {
 
     NavHost(
         navController = navController,
-        startDestination = "splashScreen"
+        startDestination = "splashScreen",
     ) {
         composable("splashScreen") {
             SplashScreen(navController)
@@ -30,27 +30,27 @@ fun AppNavHost() {
         }
 
         composable("AgeScreen") {
-            ageScreen(navController)
+            AgeScreen(navController)
         }
 
         composable(
             route = "weightScreen/{age}",
-            arguments = listOf(navArgument("age") { type = NavType.IntType })
+            arguments = listOf(navArgument("age") { type = NavType.IntType }),
         ) { backStackEntry ->
             val age = backStackEntry.arguments?.getInt("age") ?: 0
-            weightScreen(navController = navController, age = age)
+            WeightScreen(navController = navController, age = age)
         }
 
         composable(
             route = "heightScreen/{age}/{weight}",
             arguments = listOf(
                 navArgument("age") { type = NavType.IntType },
-                navArgument("weight") { type = NavType.IntType }
-            )
+                navArgument("weight") { type = NavType.IntType },
+            ),
         ) { backStackEntry ->
             val age = backStackEntry.arguments?.getInt("age") ?: 0
             val weight = backStackEntry.arguments?.getInt("weight") ?: 0
-            heightScreen(navController = navController, age = age, weight = weight)
+            HeightScreen(navController = navController, age = age, weight = weight)
         }
 
         composable(
@@ -58,13 +58,13 @@ fun AppNavHost() {
             arguments = listOf(
                 navArgument("age") { type = NavType.IntType },
                 navArgument("weight") { type = NavType.IntType },
-                navArgument("height") { type = NavType.IntType }
-            )
+                navArgument("height") { type = NavType.IntType },
+            ),
         ) { backStackEntry ->
             val age = backStackEntry.arguments?.getInt("age") ?: 0
             val weight = backStackEntry.arguments?.getInt("weight") ?: 0
             val height = backStackEntry.arguments?.getInt("height") ?: 0
-            finalScreen(age = age, weight = weight, height = height,navController)
+            FinalScreen(age = age, weight = weight, height = height, navController = navController)
         }
     }
 }

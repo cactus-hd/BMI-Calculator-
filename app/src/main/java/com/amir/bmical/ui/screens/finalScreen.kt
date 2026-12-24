@@ -44,12 +44,12 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.amir.bmical.R
-import com.amir.bmical.viewModel.BmiUiState
-import com.amir.bmical.viewModel.BmiViewModel
+import com.amir.bmical.viewmodel.BmiUiState
+import com.amir.bmical.viewmodel.BmiViewModel
 import java.util.Locale
 
 @Composable
-fun finalScreen(
+fun FinalScreen(
     age: Int = 34,
     weight: Int = 90,
     height: Int = 175,
@@ -332,6 +332,6 @@ fun FinalScreenPreview() {
         modifier = Modifier.fillMaxSize(),
         color = Color(0xFFF7F8FC),
     ) {
-        finalScreen(age = 34, weight = 90, height = 175)
+        FinalScreen(age = 34, weight = 90, height = 175)
     }
 }

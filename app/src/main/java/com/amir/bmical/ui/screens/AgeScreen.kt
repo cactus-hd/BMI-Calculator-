@@ -49,87 +49,81 @@ import androidx.navigation.NavHostController
 import com.amir.bmical.R
 
 @Composable
-fun ageScreen(navController: NavHostController? = null) {
+fun AgeScreen(navController: NavHostController? = null) {
 
     var ageValue by remember { mutableIntStateOf(25) }
 
     Surface(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-
             Spacer(modifier = Modifier.height(30.dp))
-
 
             Text(
                 text = "سن خود را انتخاب کنید",
                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF2B2B2B)
+                color = Color(0xFF2B2B2B),
             )
 
             Spacer(modifier = Modifier.height(60.dp))
-
 
             Card(
                 modifier = Modifier.fillMaxWidth(0.9f),
                 shape = RoundedCornerShape(28.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
-                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
             ) {
                 AgeNumberWheelPicker(
                     value = ageValue,
                     onValueChange = { ageValue = it },
-                    range = 1..100
+                    range = 1..100,
                 )
             }
         }
-
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(vertical = 40.dp),
             verticalArrangement = Arrangement.Bottom,
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-
                 OutlinedButton(
                     onClick = {
                         navController?.popBackStack()
                     },
                     colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = Color(0xFFFC8D93)
+                        contentColor = Color(0xFFFC8D93),
                     ),
                     border = BorderStroke(2.dp, Color(0xFFFC8D93)),
                     shape = RoundedCornerShape(
                         topEnd = 15.dp,
                         topStart = 48.dp,
                         bottomEnd = 48.dp,
-                        bottomStart = 15.dp
+                        bottomStart = 15.dp,
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .height(54.dp)
+                        .height(54.dp),
                 ) {
                     Text(
                         "قبلی",
                         fontFamily = FontFamily(Font(R.font.peyda_reg)),
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                 }
-
 
                 Button(
                     onClick = {
@@ -137,23 +131,23 @@ fun ageScreen(navController: NavHostController? = null) {
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFFFC8D93),
-                        contentColor = Color.White
+                        contentColor = Color.White,
                     ),
                     shape = RoundedCornerShape(
                         topStart = 15.dp,
                         topEnd = 48.dp,
                         bottomStart = 48.dp,
-                        bottomEnd = 15.dp
+                        bottomEnd = 15.dp,
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .height(54.dp)
+                        .height(54.dp),
                 ) {
                     Text(
                         "بعدی",
                         fontFamily = FontFamily(Font(R.font.peyda_reg)),
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                 }
             }
@@ -166,7 +160,7 @@ fun AgeNumberWheelPicker(
     value: Int,
     onValueChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    range: IntRange = 1..100
+    range: IntRange = 1..100,
 ) {
     val density = LocalDensity.current
     val stepPx = with(density) { 52.dp.toPx() }
@@ -189,7 +183,7 @@ fun AgeNumberWheelPicker(
                         val newValue = (value + unitsDragged).coerceIn(range.first, range.last)
                         onValueChange(newValue)
                         dragOffset = 0f
-                    }
+                    },
                 ) { change, dragAmount ->
                     change.consume()
                     dragOffset += dragAmount.x
@@ -201,19 +195,19 @@ fun AgeNumberWheelPicker(
                     }
                 }
             },
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(vertical = 20.dp)
+                .padding(vertical = 20.dp),
         ) {
             Text(
                 text = "Age",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF2B2B2B)
+                color = Color(0xFF2B2B2B),
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -221,7 +215,7 @@ fun AgeNumberWheelPicker(
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(90.dp)
+                    .height(90.dp),
             ) {
                 val width = size.width
                 val height = size.height
@@ -246,21 +240,20 @@ fun AgeNumberWheelPicker(
                             style = TextStyle(
                                 color = color,
                                 fontSize = fontSizeSp,
-                                fontWeight = fontWeight
-                            )
+                                fontWeight = fontWeight,
+                            ),
                         )
 
                         drawText(
                             textLayoutResult = textResult,
                             topLeft = Offset(
                                 x = numberX - textResult.size.width / 2f,
-                                y = centerY - textResult.size.height / 2f
-                            )
+                                y = centerY - textResult.size.height / 2f,
+                            ),
                         )
                     }
                 }
 
-                // Draw Triangle Pointer at bottom center
                 val pointerWidth = 16.dp.toPx()
                 val pointerHeight = 12.dp.toPx()
                 val pointerBottomY = height - 4.dp.toPx()
@@ -282,5 +275,5 @@ fun AgeNumberWheelPicker(
 @Preview(showBackground = true)
 @Composable
 fun AgeScreenPreview() {
-    ageScreen()
+    AgeScreen()
 }

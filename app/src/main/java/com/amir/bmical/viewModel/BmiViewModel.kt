@@ -1,8 +1,9 @@
-package com.amir.bmical.viewModel
+package com.amir.bmical.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.amir.bmical.model.BmiModel
+import com.amir.bmical.data.model.BmiModel
+import com.amir.bmical.data.repository.BmiRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

@@ -44,108 +44,100 @@ import androidx.navigation.NavHostController
 import com.amir.bmical.R
 
 @Composable
-fun weightScreen(navController: NavHostController? = null, age: Int = 20) {
+fun WeightScreen(navController: NavHostController? = null, age: Int = 20) {
 
     var weightValue by remember { mutableIntStateOf(70) }
 
     Surface(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-
             Spacer(modifier = Modifier.height(30.dp))
-
 
             Text(
                 text = "وزن خود را انتخاب کنید",
                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF2B2B2B)
+                color = Color(0xFF2B2B2B),
             )
 
             Spacer(modifier = Modifier.height(36.dp))
-
 
             Text(
                 text = "$weightValue",
                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
                 fontSize = 56.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF2B2B2B)
+                color = Color(0xFF2B2B2B),
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
-
             Box(
                 modifier = Modifier
                     .background(Color(0xFFEFEFEF), shape = RoundedCornerShape(16.dp))
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
             ) {
                 Text(
                     text = "کیلوگرم (kg)",
                     fontFamily = FontFamily(Font(R.font.peyda_reg)),
                     fontSize = 14.sp,
-                    color = Color(0xFF666666)
+                    color = Color(0xFF666666),
                 )
             }
 
             Spacer(modifier = Modifier.height(48.dp))
 
-
             HorizontalRulerPicker(
                 value = weightValue,
                 onValueChange = { weightValue = it },
                 range = 30..150,
-                modifier = Modifier.fillMaxWidth(0.9f)
+                modifier = Modifier.fillMaxWidth(0.9f),
             )
         }
-
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(vertical = 40.dp),
             verticalArrangement = Arrangement.Bottom,
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-
                 OutlinedButton(
                     onClick = {
                         navController?.popBackStack()
                     },
                     colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = Color(0xFFFC8D93)
+                        contentColor = Color(0xFFFC8D93),
                     ),
                     border = BorderStroke(2.dp, Color(0xFFFC8D93)),
                     shape = RoundedCornerShape(
                         topEnd = 15.dp,
                         topStart = 48.dp,
                         bottomEnd = 48.dp,
-                        bottomStart = 15.dp
+                        bottomStart = 15.dp,
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .height(54.dp)
+                        .height(54.dp),
                 ) {
                     Text(
                         "قبلی",
                         fontFamily = FontFamily(Font(R.font.peyda_reg)),
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                 }
-
 
                 Button(
                     onClick = {
@@ -153,23 +145,23 @@ fun weightScreen(navController: NavHostController? = null, age: Int = 20) {
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFFFC8D93),
-                        contentColor = Color.White
+                        contentColor = Color.White,
                     ),
                     shape = RoundedCornerShape(
                         topStart = 15.dp,
                         topEnd = 48.dp,
                         bottomStart = 48.dp,
-                        bottomEnd = 15.dp
+                        bottomEnd = 15.dp,
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .height(54.dp)
+                        .height(54.dp),
                 ) {
                     Text(
                         "بعدی",
                         fontFamily = FontFamily(Font(R.font.peyda_reg)),
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                 }
             }
@@ -182,7 +174,7 @@ fun HorizontalRulerPicker(
     value: Int,
     onValueChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    range: IntRange = 30..150
+    range: IntRange = 30..150,
 ) {
     val density = LocalDensity.current
     val stepPx = with(density) { 16.dp.toPx() }
@@ -205,7 +197,7 @@ fun HorizontalRulerPicker(
                         val newValue = (value + unitsDragged).coerceIn(range.first, range.last)
                         onValueChange(newValue)
                         dragOffset = 0f
-                    }
+                    },
                 ) { change, dragAmount ->
                     change.consume()
                     dragOffset += dragAmount.x
@@ -217,7 +209,7 @@ fun HorizontalRulerPicker(
                     }
                 }
             },
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val width = size.width
@@ -250,11 +242,10 @@ fun HorizontalRulerPicker(
                         start = Offset(tickX, centerY - tickHeight / 2f),
                         end = Offset(tickX, centerY + tickHeight / 2f),
                         strokeWidth = strokeWidth,
-                        cap = StrokeCap.Round
+                        cap = StrokeCap.Round,
                     )
                 }
             }
-
 
             val pointerWidth = 16.dp.toPx()
             val pointerHeight = 12.dp.toPx()
@@ -276,5 +267,5 @@ fun HorizontalRulerPicker(
 @Preview(showBackground = true)
 @Composable
 fun WeightScreenPreview() {
-    weightScreen()
+    WeightScreen()
 }

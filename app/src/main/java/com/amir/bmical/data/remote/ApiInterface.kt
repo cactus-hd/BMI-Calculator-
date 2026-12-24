@@ -1,6 +1,6 @@
-package com.amir.bmical.domain
+package com.amir.bmical.data.remote
 
-import com.amir.bmical.model.BmiModel
+import com.amir.bmical.data.model.BmiModel
 import retrofit2.http.GET
 import retrofit2.http.Query
 

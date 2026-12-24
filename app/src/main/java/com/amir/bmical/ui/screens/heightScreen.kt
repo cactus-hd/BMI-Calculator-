@@ -49,33 +49,30 @@ import androidx.navigation.NavHostController
 import com.amir.bmical.R
 
 @Composable
-fun heightScreen(navController: NavHostController? = null, age: Int = 20, weight: Int = 70) {
+fun HeightScreen(navController: NavHostController? = null, age: Int = 20, weight: Int = 70) {
 
     var heightValue by remember { mutableIntStateOf(175) }
 
     Surface(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-
             Spacer(modifier = Modifier.height(30.dp))
-
 
             Text(
                 text = "قد خود را انتخاب کنید",
                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF2B2B2B)
+                color = Color(0xFF2B2B2B),
             )
 
             Spacer(modifier = Modifier.height(40.dp))
-
 
             Row(
                 modifier = Modifier
@@ -83,19 +80,18 @@ fun heightScreen(navController: NavHostController? = null, age: Int = 20, weight
                     .weight(1f)
                     .padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+                    verticalArrangement = Arrangement.Center,
                 ) {
                     Text(
                         text = "$heightValue",
                         fontFamily = FontFamily(Font(R.font.peyda_reg)),
                         fontSize = 56.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF2B2B2B)
+                        color = Color(0xFF2B2B2B),
                     )
 
                     Spacer(modifier = Modifier.height(10.dp))
@@ -103,68 +99,64 @@ fun heightScreen(navController: NavHostController? = null, age: Int = 20, weight
                     Box(
                         modifier = Modifier
                             .background(Color(0xFFEFEFEF), shape = RoundedCornerShape(16.dp))
-                            .padding(horizontal = 20.dp, vertical = 8.dp)
+                            .padding(horizontal = 20.dp, vertical = 8.dp),
                     ) {
                         Text(
                             text = "سانتی‌متر (cm)",
                             fontFamily = FontFamily(Font(R.font.peyda_reg)),
                             fontSize = 14.sp,
-                            color = Color(0xFF666666)
+                            color = Color(0xFF666666),
                         )
                     }
                 }
-
 
                 VerticalRulerPicker(
                     value = heightValue,
                     onValueChange = { heightValue = it },
                     range = 100..220,
-                    modifier = Modifier.padding(vertical = 16.dp)
+                    modifier = Modifier.padding(vertical = 16.dp),
                 )
             }
 
             Spacer(modifier = Modifier.height(20.dp))
         }
 
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(vertical = 40.dp),
             verticalArrangement = Arrangement.Bottom,
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-
                 OutlinedButton(
                     onClick = {
                         navController?.popBackStack()
                     },
                     colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = Color(0xFFFC8D93)
+                        contentColor = Color(0xFFFC8D93),
                     ),
                     border = BorderStroke(2.dp, Color(0xFFFC8D93)),
                     shape = RoundedCornerShape(
                         topEnd = 15.dp,
                         topStart = 48.dp,
                         bottomEnd = 48.dp,
-                        bottomStart = 15.dp
+                        bottomStart = 15.dp,
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .height(54.dp)
+                        .height(54.dp),
                 ) {
                     Text(
                         "قبلی",
                         fontFamily = FontFamily(Font(R.font.peyda_reg)),
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                 }
-
 
                 Button(
                     onClick = {
@@ -172,23 +164,23 @@ fun heightScreen(navController: NavHostController? = null, age: Int = 20, weight
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFFFC8D93),
-                        contentColor = Color.White
+                        contentColor = Color.White,
                     ),
                     shape = RoundedCornerShape(
                         topStart = 15.dp,
                         topEnd = 48.dp,
                         bottomStart = 48.dp,
-                        bottomEnd = 15.dp
+                        bottomEnd = 15.dp,
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .height(54.dp)
+                        .height(54.dp),
                 ) {
                     Text(
                         "محاسبه",
                         fontFamily = FontFamily(Font(R.font.peyda_reg)),
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                 }
             }
@@ -201,7 +193,7 @@ fun VerticalRulerPicker(
     value: Int,
     onValueChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    range: IntRange = 100..220
+    range: IntRange = 100..220,
 ) {
     val density = LocalDensity.current
     val stepPx = with(density) { 14.dp.toPx() }
@@ -225,7 +217,7 @@ fun VerticalRulerPicker(
                         val newValue = (value + unitsDragged).coerceIn(range.first, range.last)
                         onValueChange(newValue)
                         dragOffset = 0f
-                    }
+                    },
                 ) { change, dragAmount ->
                     change.consume()
                     dragOffset += dragAmount.y
@@ -237,7 +229,7 @@ fun VerticalRulerPicker(
                     }
                 }
             },
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val width = size.width
@@ -264,7 +256,6 @@ fun VerticalRulerPicker(
                     val strokeWidth = if (isMajor) 3.dp.toPx() else 1.5.dp.toPx()
                     val tickColor = if (i == value) Color(0xFFFC8D93) else Color(0xFFB0B0B0)
 
-                    // Draw tick mark
                     val tickEndX = width - 12.dp.toPx()
                     val tickStartX = tickEndX - tickWidth
 
@@ -273,23 +264,21 @@ fun VerticalRulerPicker(
                         start = Offset(tickEndX, tickY),
                         end = Offset(tickStartX, tickY),
                         strokeWidth = strokeWidth,
-                        cap = StrokeCap.Round
+                        cap = StrokeCap.Round,
                     )
-
 
                     if (isMajor) {
                         val textResult = textMeasurer.measure(
                             text = AnnotatedString("$i"),
-                            style = TextStyle(color = Color(0xFF757575), fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                            style = TextStyle(color = Color(0xFF757575), fontSize = 11.sp, fontWeight = FontWeight.Medium),
                         )
                         drawText(
                             textLayoutResult = textResult,
-                            topLeft = Offset(tickStartX - textResult.size.width - 6.dp.toPx(), tickY - textResult.size.height / 2f)
+                            topLeft = Offset(tickStartX - textResult.size.width - 6.dp.toPx(), tickY - textResult.size.height / 2f),
                         )
                     }
                 }
             }
-
 
             val pointerWidth = 14.dp.toPx()
             val pointerHeight = 16.dp.toPx()
@@ -311,5 +300,5 @@ fun VerticalRulerPicker(
 @Preview(showBackground = true)
 @Composable
 fun HeightScreenPreview() {
-    heightScreen()
+    HeightScreen()
 }

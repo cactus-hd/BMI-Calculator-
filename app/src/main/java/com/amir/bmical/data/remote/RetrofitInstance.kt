@@ -1,6 +1,6 @@
-package com.amir.bmical.utils
+package com.amir.bmical.data.remote
 
-import com.amir.bmical.domain.ApiInterface
+import com.amir.bmical.utils.Util
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
@@ -12,5 +12,4 @@ object RetrofitInstance {
             .build()
             .create(ApiInterface::class.java)
     }
-
 }

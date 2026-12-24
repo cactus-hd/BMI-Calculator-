@@ -1,8 +1,8 @@
-package com.amir.bmical.viewModel
+package com.amir.bmical.data.repository
 
-import com.amir.bmical.model.BmiModel
+import com.amir.bmical.data.model.BmiModel
+import com.amir.bmical.data.remote.RetrofitInstance
 import com.amir.bmical.utils.ApiRepository
-import com.amir.bmical.utils.RetrofitInstance
 
 class BmiRepository {
 
