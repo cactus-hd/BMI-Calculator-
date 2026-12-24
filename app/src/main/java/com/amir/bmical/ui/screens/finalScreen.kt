@@ -7,11 +7,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,7 +20,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.amir.bmical.model.BmiModel
 import com.amir.bmical.utils.ApiRepository
@@ -29,20 +27,13 @@ import com.amir.bmical.utils.RetrofitInstance
 import kotlinx.coroutines.launch
 
 @Composable
-fun mainScreen() {
-
-    var age by remember {
-        mutableStateOf("")
-    }
-    var weight by remember {
-        mutableStateOf("")
-    }
-    var height by remember {
-        mutableStateOf("")
-    }
+fun finalScreen(age: Int, weight: Int, height: Int) {
 
     var bmiResult by remember {
         mutableStateOf<BmiModel?>(null)
+    }
+    var isLoading by remember {
+        mutableStateOf(false)
     }
 
     val scope = rememberCoroutineScope()
@@ -56,54 +47,39 @@ fun mainScreen() {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            TextField(
-                age,
-                {age=it},
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-            )
-            TextField(
-                weight,
-                {weight=it},
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-            )
+            Text(text = "سن: $age | وزن: $weight | قد: $height")
 
-            TextField(
-                height,
-                {height=it},
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
             Button(
                 onClick = {
-                    val ageint = age.toIntOrNull()
-                    val weightint = weight.toIntOrNull()
-                    val heightint = height.toIntOrNull()
-
-                    if (ageint != null && weightint != null && heightint != null) {
-                        scope.launch {
-                            ApiRepository.safeGetBmi {
-                                RetrofitInstance.api.getBmi(
-                                    age = ageint, weight = weightint, height = heightint
-                                )
-                            }
-                                .onSuccess { response ->
-                                    bmiResult = response
-                                }
-                                .onFailure {
-                                    bmiResult = null
-                                }
+                    isLoading = true
+                    scope.launch {
+                        ApiRepository.safeGetBmi {
+                            RetrofitInstance.api.getBmi(
+                                age = age, weight = weight, height = height
+                            )
                         }
+                            .onSuccess { response ->
+                                bmiResult = response
+                                isLoading = false
+                            }
+                            .onFailure {
+                                bmiResult = null
+                                isLoading = false
+                            }
                     }
-
                 },
                 modifier = Modifier.clip(RoundedCornerShape(25.dp))
             ) {
-                Text("click")
+                Text("دریافت نتیجه BMI")
             }
 
             Spacer(modifier = Modifier.height(16.dp))
+
+            if (isLoading) {
+                CircularProgressIndicator()
+            }
 
             bmiResult?.data?.let { data ->
                 Text(text = "BMI: ${data.bmi}")
