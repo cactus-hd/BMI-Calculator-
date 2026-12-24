@@ -2,19 +2,22 @@ package com.amir.bmical.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,53 +45,84 @@ import com.amir.bmical.R
 fun GenderScreen(navController: NavHostController? = null) {
     var selectedGender by remember { mutableStateOf<String?>(null) }
 
-    Column(
+    Surface(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF7F8FC))
-            .padding(vertical = 40.dp, horizontal = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .padding(16.dp)
     ) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
 
-        Text(
-            text = buildAnnotatedString {
-                append("جنسیتت رو  ")
-                withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                    append("انتخاب کن")
+            Text(
+                text = buildAnnotatedString {
+                    append("جنسیتت رو  ")
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
+                        append("انتخاب کن")
+                    }
+                },
+                fontSize = 20.sp,
+                color = Color(0xFF1E1E1E),
+                letterSpacing = 1.sp,
+                fontFamily = FontFamily(Font(R.font.peyda_bold))
+            )
+
+            Spacer(modifier = Modifier.height(36.dp))
+
+            GenderCard(
+                title = "پسر",
+                imageRes = R.drawable.male,
+                isSelected = selectedGender == "پسر",
+                onClick = {
+                    selectedGender = "پسر"
                 }
-            },
-            fontSize = 20.sp,
-            color = Color(0xFF1E1E1E),
-            letterSpacing = 1.sp,
-            fontFamily = FontFamily(Font(R.font.peyda_bold))
-        )
+            )
 
-        Spacer(modifier = Modifier.height(36.dp))
+            Spacer(modifier = Modifier.height(28.dp))
 
+            GenderCard(
+                title = "دختر",
+                imageRes = R.drawable.female,
+                isSelected = selectedGender == "دختر",
+                onClick = {
+                    selectedGender = "دختر"
+                }
+            )
+        }
 
-        GenderCard(
-            title = "پسر",
-            imageRes = R.drawable.male,
-            isSelected = selectedGender == "پسر",
-            onClick = {
-                selectedGender = "پسر"
-                navController?.navigate("AgeScreen")
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(vertical = 40.dp),
+            verticalArrangement = Arrangement.Bottom,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Button(
+                onClick = {
+                    if (selectedGender != null) {
+                        navController?.navigate("AgeScreen")
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFFC8D93),
+                    contentColor = Color.White
+                ),
+                shape = RoundedCornerShape(25.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp),
+                enabled = selectedGender != null
+            ) {
+                Text(
+                    "بعدی",
+                    fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                )
             }
-        )
-
-        Spacer(modifier = Modifier.height(28.dp))
-
-
-        GenderCard(
-            title = "دختر",
-            imageRes = R.drawable.female,
-            isSelected = selectedGender == "دختر",
-            onClick = {
-                selectedGender = "دختر"
-                navController?.navigate("AgeScreen")
-            }
-        )
+        }
     }
 }
 
@@ -110,7 +144,7 @@ fun GenderCard(
         colors = CardDefaults.cardColors(
             containerColor = Color.White
         ),
-        border = if (isSelected) BorderStroke(2.5.dp, primaryColor) else null,
+        border = if (isSelected) BorderStroke(2.dp, primaryColor) else null,
         elevation = CardDefaults.cardElevation(
             defaultElevation = if (isSelected) 10.dp else 4.dp
         )
@@ -147,4 +181,3 @@ fun GenderCard(
 fun GenderScreenPreview() {
     GenderScreen()
 }
-
