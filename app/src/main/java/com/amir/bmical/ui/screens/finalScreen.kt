@@ -113,6 +113,9 @@ fun finalScreen(age: Int, weight: Int, height: Int) {
                             bmi = data.bmi,
                             status = data.status
                         )
+                        Spacer(modifier = Modifier.height(24.dp))
+                        Text(data.risk)
+
 
                     }
                 }
