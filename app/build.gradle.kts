@@ -62,4 +62,5 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.12.0-rc01")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.12.0-rc01")
+    implementation("androidx.core:core-splashscreen:1.2.0")
 }
