@@ -113,6 +113,7 @@ fun finalScreen(age: Int, weight: Int, height: Int) {
                             bmi = data.bmi,
                             status = data.status
                         )
+
                     }
                 }
             }
@@ -174,13 +175,12 @@ fun BmiGaugeMeter(
         else -> Color(0xFFFF3B30)
     }
 
-
     val targetAngle = remember(bmi) {
         when {
             bmi <= 15.0f -> 180f
-            bmi <= 18.5f -> 180f + ((bmi - 15.0f) / (18.5f - 15.0f)) * 60f
+            bmi <= 18.5f -> 180f + ((bmi - 15.0f) / (18.5f - 15.0f)) * 53f
             bmi <= 25.5f -> 240f + ((bmi - 18.5f) / (25.5f - 18.5f)) * 60f
-            bmi <= 40.0f -> 300f + ((bmi - 25.5f) / (40.0f - 25.5f)) * 60f
+            bmi <= 40.0f -> 307f + ((bmi - 25.5f) / (40.0f - 25.5f)) * 53f
             else -> 360f
         }
     }
@@ -199,14 +199,14 @@ fun BmiGaugeMeter(
     ) {
         Canvas(
             modifier = Modifier
-                .fillMaxWidth(0.95f)
-                .height(200.dp)
+                .fillMaxWidth()
+                .height(210.dp)
         ) {
             val width = size.width
             val height = size.height
             val centerX = width / 2f
-            val centerY = height * 0.85f
-            val radius = minOf(width / 2f, height) * 0.72f
+            val centerY = height * 0.82f
+            val radius = minOf(width / 2f, height) * 0.62f
             val strokeWidth = radius * 0.32f
 
             val arcBounds = Rect(
@@ -220,7 +220,7 @@ fun BmiGaugeMeter(
             drawArc(
                 color = Color(0xFF007AFF),
                 startAngle = 180f,
-                sweepAngle = 57f,
+                sweepAngle = 53f,
                 useCenter = false,
                 topLeft = Offset(arcBounds.left, arcBounds.top),
                 size = Size(arcBounds.width, arcBounds.height),
@@ -230,8 +230,8 @@ fun BmiGaugeMeter(
 
             drawArc(
                 color = Color(0xFF00B050),
-                startAngle = 241f,
-                sweepAngle = 57f,
+                startAngle = 240f,
+                sweepAngle = 60f,
                 useCenter = false,
                 topLeft = Offset(arcBounds.left, arcBounds.top),
                 size = Size(arcBounds.width, arcBounds.height),
@@ -241,8 +241,8 @@ fun BmiGaugeMeter(
 
             drawArc(
                 color = Color(0xFFFF3B30),
-                startAngle = 301f,
-                sweepAngle = 57f,
+                startAngle = 307f,
+                sweepAngle = 53f,
                 useCenter = false,
                 topLeft = Offset(arcBounds.left, arcBounds.top),
                 size = Size(arcBounds.width, arcBounds.height),
@@ -250,10 +250,10 @@ fun BmiGaugeMeter(
             )
 
 
-            val outerLabelRadius = radius + strokeWidth * 0.85f
+            val outerLabelRadius = radius + strokeWidth * 1.18f
 
 
-            val uwRad = Math.toRadians(202.0).toFloat()
+            val uwRad = Math.toRadians(195.0).toFloat()
             val uwX = centerX + outerLabelRadius * cos(uwRad)
             val uwY = centerY + outerLabelRadius * sin(uwRad)
             val uwText = textMeasurer.measure(
@@ -273,18 +273,17 @@ fun BmiGaugeMeter(
             drawText(normText, topLeft = Offset(normX - normText.size.width / 2f, normY - normText.size.height * 1.1f))
 
 
-            val owRad = Math.toRadians(338.0).toFloat()
+            val owRad = Math.toRadians(345.0).toFloat()
             val owX = centerX + outerLabelRadius * cos(owRad)
             val owY = centerY + outerLabelRadius * sin(owRad)
             val owText = textMeasurer.measure(
                 text = AnnotatedString("Overweight"),
-                style = TextStyle(color = Color(0xFF757575), fontSize = 11.sp, fontWeight = FontWeight.Medium),
+                style = TextStyle(color = Color(0xFF757575), fontSize = 11.sp, fontWeight = FontWeight.Medium)
             )
             drawText(owText, topLeft = Offset(owX - owText.size.width / 2f, owY - owText.size.height / 2f))
 
-
-            val tickRadius = radius - strokeWidth * 0.65f
-            val tickStyle = TextStyle(color = Color(0xFF9E9E9E), fontSize = 9.sp)
+            val tickRadius = radius - strokeWidth * 0.95f
+            val tickStyle = TextStyle(color = Color(0xFF8E8E93), fontSize = 10.sp, fontWeight = FontWeight.Medium)
 
 
             val rad17 = Math.toRadians(182.0).toFloat()
@@ -292,12 +291,12 @@ fun BmiGaugeMeter(
             drawText(t17, topLeft = Offset(centerX + tickRadius * cos(rad17) - t17.size.width / 2f, centerY + tickRadius * sin(rad17) - t17.size.height / 2f))
 
 
-            val rad18 = Math.toRadians(239.0).toFloat()
+            val rad18 = Math.toRadians(236.5).toFloat()
             val t18 = textMeasurer.measure("18.5", style = tickStyle)
             drawText(t18, topLeft = Offset(centerX + tickRadius * cos(rad18) - t18.size.width / 2f, centerY + tickRadius * sin(rad18) - t18.size.height / 2f))
 
 
-            val rad25 = Math.toRadians(301.0).toFloat()
+            val rad25 = Math.toRadians(303.5).toFloat()
             val t25 = textMeasurer.measure("25.5", style = tickStyle)
             drawText(t25, topLeft = Offset(centerX + tickRadius * cos(rad25) - t25.size.width / 2f, centerY + tickRadius * sin(rad25) - t25.size.height / 2f))
 
@@ -307,7 +306,7 @@ fun BmiGaugeMeter(
             drawText(t40, topLeft = Offset(centerX + tickRadius * cos(rad40) - t40.size.width / 2f, centerY + tickRadius * sin(rad40) - t40.size.height / 2f))
 
 
-            val hubRadius = radius * 0.38f
+            val hubRadius = radius * 0.36f
             drawArc(
                 color = Color(0xFFE0E0E0),
                 startAngle = 180f,
@@ -347,7 +346,7 @@ fun BmiGaugeMeter(
 
         Text(
             text = status,
-            fontSize = 32.sp,
+            fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
             color = Color(0xFF2B2B2B)
         )
