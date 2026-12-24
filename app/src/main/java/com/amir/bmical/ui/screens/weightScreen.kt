@@ -128,7 +128,12 @@ fun weightScreen(navController: NavHostController? = null, age: Int = 20) {
                         contentColor = Color(0xFFFC8D93)
                     ),
                     border = BorderStroke(2.dp, Color(0xFFFC8D93)),
-                    shape = RoundedCornerShape(25.dp),
+                    shape = RoundedCornerShape(
+                        topEnd = 15.dp,
+                        topStart = 48.dp,
+                        bottomEnd = 48.dp,
+                        bottomStart = 15.dp
+                    ),
                     modifier = Modifier
                         .weight(1f)
                         .height(54.dp)
@@ -150,7 +155,12 @@ fun weightScreen(navController: NavHostController? = null, age: Int = 20) {
                         containerColor = Color(0xFFFC8D93),
                         contentColor = Color.White
                     ),
-                    shape = RoundedCornerShape(25.dp),
+                    shape = RoundedCornerShape(
+                        topStart = 15.dp,
+                        topEnd = 48.dp,
+                        bottomStart = 48.dp,
+                        bottomEnd = 15.dp
+                    ),
                     modifier = Modifier
                         .weight(1f)
                         .height(54.dp)

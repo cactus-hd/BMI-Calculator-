@@ -57,7 +57,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
 
     var bmiResult by remember {
         mutableStateOf<BmiModel?>(
-            BmiModel(success = true, data = Data(bmi = 31.1f, status = "چاق (Obese)", risk = "ریسک بالا"))
+            null
         )
     }
     var isLoading by remember {
@@ -227,7 +227,12 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
                         contentColor = Color(0xFFFC8D93)
                     ),
                     border = BorderStroke(2.dp, Color(0xFFFC8D93)),
-                    shape = RoundedCornerShape(25.dp),
+                    shape = RoundedCornerShape(
+                        topEnd = 15.dp,
+                        topStart = 48.dp,
+                        bottomEnd = 48.dp,
+                        bottomStart = 15.dp
+                    ),
                     modifier = Modifier
                         .weight(1f)
                         .height(54.dp)
@@ -251,7 +256,12 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
                         containerColor = Color(0xFFFC8D93),
                         contentColor = Color.White
                     ),
-                    shape = RoundedCornerShape(25.dp),
+                    shape = RoundedCornerShape(
+                        topStart = 15.dp,
+                        topEnd = 48.dp,
+                        bottomStart = 48.dp,
+                        bottomEnd = 15.dp
+                    ),
                     modifier = Modifier
                         .weight(1f)
                         .height(54.dp)

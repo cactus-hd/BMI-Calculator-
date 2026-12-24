@@ -109,7 +109,12 @@ fun GenderScreen(navController: NavHostController? = null) {
                     containerColor = Color(0xFFFC8D93),
                     contentColor = Color.White
                 ),
-                shape = RoundedCornerShape(25.dp),
+                shape = RoundedCornerShape(
+                    topStart = 15.dp,
+                    topEnd = 48.dp,
+                    bottomStart = 48.dp,
+                    bottomEnd = 15.dp
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(54.dp),

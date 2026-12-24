@@ -65,7 +65,7 @@ fun ageScreen(navController: NavHostController? = null) {
 
             Spacer(modifier = Modifier.height(30.dp))
 
-            // Title
+
             Text(
                 text = "سن خود را انتخاب کنید",
                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
@@ -76,7 +76,7 @@ fun ageScreen(navController: NavHostController? = null) {
 
             Spacer(modifier = Modifier.height(60.dp))
 
-            // Age Number Wheel Card Component
+
             Card(
                 modifier = Modifier.fillMaxWidth(0.9f),
                 shape = RoundedCornerShape(28.dp),
@@ -91,7 +91,7 @@ fun ageScreen(navController: NavHostController? = null) {
             }
         }
 
-        // Bottom Navigation Bar
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -103,7 +103,7 @@ fun ageScreen(navController: NavHostController? = null) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Prev Button
+
                 OutlinedButton(
                     onClick = {
                         navController?.popBackStack()
@@ -112,7 +112,12 @@ fun ageScreen(navController: NavHostController? = null) {
                         contentColor = Color(0xFFFC8D93)
                     ),
                     border = BorderStroke(2.dp, Color(0xFFFC8D93)),
-                    shape = RoundedCornerShape(25.dp),
+                    shape = RoundedCornerShape(
+                        topEnd = 15.dp,
+                        topStart = 48.dp,
+                        bottomEnd = 48.dp,
+                        bottomStart = 15.dp
+                    ),
                     modifier = Modifier
                         .weight(1f)
                         .height(54.dp)
@@ -125,7 +130,7 @@ fun ageScreen(navController: NavHostController? = null) {
                     )
                 }
 
-                // Next Button
+
                 Button(
                     onClick = {
                         navController?.navigate("weightScreen/$ageValue")
@@ -134,7 +139,12 @@ fun ageScreen(navController: NavHostController? = null) {
                         containerColor = Color(0xFFFC8D93),
                         contentColor = Color.White
                     ),
-                    shape = RoundedCornerShape(25.dp),
+                    shape = RoundedCornerShape(
+                        topStart = 15.dp,
+                        topEnd = 48.dp,
+                        bottomStart = 48.dp,
+                        bottomEnd = 15.dp
+                    ),
                     modifier = Modifier
                         .weight(1f)
                         .height(54.dp)
