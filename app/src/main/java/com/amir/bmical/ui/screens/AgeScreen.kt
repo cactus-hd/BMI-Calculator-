@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -26,9 +27,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.amir.bmical.R
 
@@ -81,7 +84,6 @@ fun ageScreen(navController: NavHostController) {
             modifier = Modifier.fillMaxSize().padding(vertical = 40.dp),
             verticalArrangement = Arrangement.Bottom,
             horizontalAlignment = Alignment.CenterHorizontally
-
         ) {
             Button(
                 onClick = {
@@ -90,17 +92,20 @@ fun ageScreen(navController: NavHostController) {
                         navController.navigate("weightScreen/$ageInt")
                     }
                 },
-                colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFFFC8D93),
-                    //contentColor = Color.White
+                    contentColor = Color.White
                 ),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.clip(RoundedCornerShape(25.dp)).fillMaxWidth()
+                shape = RoundedCornerShape(25.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp)
             ) {
                 Text(
                     "بعدی",
                     fontFamily = FontFamily(Font(R.font.peyda_reg)),
-                    modifier = Modifier.padding(10.dp)
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
                 )
             }
         }

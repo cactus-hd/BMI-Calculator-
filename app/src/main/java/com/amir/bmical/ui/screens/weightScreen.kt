@@ -27,9 +27,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.amir.bmical.R
 
@@ -97,15 +99,19 @@ fun weightScreen(navController: NavHostController, age: Int) {
                     }
                 },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFFC8D93)
+                    containerColor = Color(0xFFFC8D93),
+                    contentColor = Color.White
                 ),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.clip(RoundedCornerShape(25.dp)).fillMaxWidth()
+                shape = RoundedCornerShape(25.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp)
             ) {
                 Text(
                     "بعدی",
                     fontFamily = FontFamily(Font(R.font.peyda_reg)),
-                    modifier = Modifier.padding(10.dp)
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
                 )
             }
         }

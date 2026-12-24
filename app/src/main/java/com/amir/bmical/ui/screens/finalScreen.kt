@@ -3,6 +3,7 @@ package com.amir.bmical.ui.screens
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -152,39 +153,40 @@ fun finalScreen(age: Int, weight: Int, height: Int, navController: NavHostContro
                     }
                 },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFFC8D93)
+                    containerColor = Color(0xFFFC8D93),
+                    contentColor = Color.White
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(25.dp),
                 modifier = Modifier
-                    .clip(RoundedCornerShape(25.dp))
                     .fillMaxWidth()
+                    .height(54.dp)
             ) {
                 Text(
                     "دریافت نتیجه BMI",
                     fontFamily = FontFamily(Font(R.font.peyda_reg)),
-                    modifier = Modifier.padding(10.dp)
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
                 )
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(12.dp))
             OutlinedButton(
                 onClick = {
                     navController.navigate("genderScreen")
                 },
                 colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = Color(0xFFFC8D93),
-                    containerColor = Color.Transparent,
-                    disabledContentColor = Color.Transparent,
-                    disabledContainerColor = Color.Transparent
+                    contentColor = Color(0xFFFC8D93)
                 ),
-                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(2.dp, Color(0xFFFC8D93)),
+                shape = RoundedCornerShape(25.dp),
                 modifier = Modifier
-                    .clip(RoundedCornerShape(25.dp))
                     .fillMaxWidth()
+                    .height(54.dp)
             ) {
                 Text(
                     "بازگشت",
                     fontFamily = FontFamily(Font(R.font.peyda_reg)),
-                    modifier = Modifier.padding(10.dp)
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
                 )
             }
         }
