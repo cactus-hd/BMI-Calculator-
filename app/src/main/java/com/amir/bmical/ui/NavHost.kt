@@ -59,7 +59,7 @@ fun AppNavHost() {
             val age = backStackEntry.arguments?.getInt("age") ?: 0
             val weight = backStackEntry.arguments?.getInt("weight") ?: 0
             val height = backStackEntry.arguments?.getInt("height") ?: 0
-            finalScreen(age = age, weight = weight, height = height)
+            finalScreen(age = age, weight = weight, height = height,navController)
         }
     }
 }

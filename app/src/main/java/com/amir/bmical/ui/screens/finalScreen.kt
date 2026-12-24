@@ -23,6 +23,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
 import com.amir.bmical.R
 import com.amir.bmical.model.BmiModel
 import com.amir.bmical.utils.ApiRepository
@@ -56,7 +58,7 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 
 @Composable
-fun finalScreen(age: Int, weight: Int, height: Int) {
+fun finalScreen(age: Int, weight: Int, height: Int, navController: NavHostController) {
 
     var bmiResult by remember {
         mutableStateOf<BmiModel?>(null)
@@ -159,6 +161,28 @@ fun finalScreen(age: Int, weight: Int, height: Int) {
             ) {
                 Text(
                     "دریافت نتیجه BMI",
+                    fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                    modifier = Modifier.padding(10.dp)
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = {
+                    navController.navigate("genderScreen")
+                },
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = Color(0xFFFC8D93),
+                    containerColor = Color.Transparent,
+                    disabledContentColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent
+                ),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(25.dp))
+                    .fillMaxWidth()
+            ) {
+                Text(
+                    "بازگشت",
                     fontFamily = FontFamily(Font(R.font.peyda_reg)),
                     modifier = Modifier.padding(10.dp)
                 )
