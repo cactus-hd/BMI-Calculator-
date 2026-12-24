@@ -6,6 +6,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.amir.bmical.ui.screens.GenderScreen
 import com.amir.bmical.ui.screens.ageScreen
 import com.amir.bmical.ui.screens.finalScreen
 import com.amir.bmical.ui.screens.heightScreen
@@ -17,8 +18,12 @@ fun AppNavHost() {
 
     NavHost(
         navController = navController,
-        startDestination = "AgeScreen"
+        startDestination = "genderScreen"
     ) {
+        composable("genderScreen") {
+            GenderScreen(navController)
+        }
+
         composable("AgeScreen") {
             ageScreen(navController)
         }

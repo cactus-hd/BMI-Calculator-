@@ -12,6 +12,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,9 +21,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.amir.bmical.R
 
 @Composable
 fun ageScreen(navController: NavHostController) {
@@ -47,7 +52,14 @@ fun ageScreen(navController: NavHostController) {
             TextField(
                 value = age,
                 onValueChange = { age = it },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent
+                ),
+
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -61,7 +73,7 @@ fun ageScreen(navController: NavHostController) {
                 },
                 modifier = Modifier.clip(RoundedCornerShape(25.dp))
             ) {
-                Text("بعدی")
+                Text("بعدی", fontFamily = FontFamily(Font(R.font.peyda_reg)))
             }
 
         }
