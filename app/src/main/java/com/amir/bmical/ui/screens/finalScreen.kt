@@ -57,7 +57,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
 
     var bmiResult by remember {
         mutableStateOf<BmiModel?>(
-            null
+            BmiModel(success = true, data = Data(bmi = 31.1f, status = "چاق (Obese)", risk = "ریسک بالا"))
         )
     }
     var isLoading by remember {
@@ -79,7 +79,6 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
                     isLoading = false
                 }
                 .onFailure {
-
                     isLoading = false
                 }
         }
@@ -99,9 +98,9 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
 
 
             Text(
-                text = "Your BMI",
+                text = "شاخص توده بدنی (BMI)",
                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
-                fontSize = 22.sp,
+                fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF666666)
             )
@@ -147,7 +146,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
 
 
                         Text(
-                            text = "${weight}kg | ${height}cm | ${age}yr old",
+                            text = "$weight کیلوگرم | $height سانتی‌متر | سن $age سال",
                             fontFamily = FontFamily(Font(R.font.peyda_reg)),
                             fontSize = 14.sp,
                             color = Color(0xFF8E8E93)
@@ -165,7 +164,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "You are ",
+                                text = "وضعیت شما: ",
                                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -183,7 +182,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
                         if (data.risk.isNotBlank()) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "Risk: ${data.risk}",
+                                text = "ریسک: ${data.risk}",
                                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
                                 fontSize = 13.sp,
                                 color = Color(0xFF8E8E93)
@@ -198,7 +197,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
                 val heightM = height / 100.0
                 val idealWeight = 21.75 * heightM * heightM
                 Text(
-                    text = "Your ideal weight is ${String.format(Locale.US, "%.0f", idealWeight)}kg",
+                    text = "وزن ایده‌آل شما حدود ${String.format(Locale.US, "%.0f", idealWeight)} کیلوگرم است",
                     fontFamily = FontFamily(Font(R.font.peyda_reg)),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
