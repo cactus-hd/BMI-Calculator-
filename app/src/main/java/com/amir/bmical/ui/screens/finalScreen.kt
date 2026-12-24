@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -28,6 +26,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,15 +34,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -53,22 +46,44 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.amir.bmical.R
 import com.amir.bmical.model.BmiModel
+import com.amir.bmical.model.Data
 import com.amir.bmical.utils.ApiRepository
 import com.amir.bmical.utils.RetrofitInstance
 import kotlinx.coroutines.launch
 import java.util.Locale
 
 @Composable
-fun finalScreen(age: Int, weight: Int, height: Int, navController: NavHostController) {
+fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navController: NavHostController? = null) {
 
     var bmiResult by remember {
-        mutableStateOf<BmiModel?>(null)
+        mutableStateOf<BmiModel?>(
+            null
+        )
     }
     var isLoading by remember {
         mutableStateOf(false)
     }
 
     val scope = rememberCoroutineScope()
+
+    LaunchedEffect(Unit) {
+        isLoading = true
+        scope.launch {
+            ApiRepository.safeGetBmi {
+                RetrofitInstance.api.getBmi(
+                    age = age, weight = weight, height = height
+                )
+            }
+                .onSuccess { response ->
+                    bmiResult = response
+                    isLoading = false
+                }
+                .onFailure {
+
+                    isLoading = false
+                }
+        }
+    }
 
     Surface(
         modifier = Modifier
@@ -77,55 +92,122 @@ fun finalScreen(age: Int, weight: Int, height: Int, navController: NavHostContro
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Title Header
             Text(
-                text = "سن: $age | وزن: $weight | قد: $height",
+                text = "Your BMI",
                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
-                fontSize = 18.sp,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
                 color = Color(0xFF666666)
             )
 
             Spacer(modifier = Modifier.height(24.dp))
 
             if (isLoading) {
+                Spacer(modifier = Modifier.height(100.dp))
                 CircularProgressIndicator(color = Color(0xFFFC8D93))
             }
 
             bmiResult?.data?.let { data ->
+                val statusColor = when {
+                    data.bmi < 18.5f -> Color(0xFF007AFF) // Blue
+                    data.bmi <= 25.0f -> Color(0xFF00B050) // Green
+                    data.bmi <= 30.0f -> Color(0xFFFFCC00) // Yellow/Orange
+                    else -> Color(0xFFFF3B30) // Red
+                }
+
+                // Main Result Card
                 Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(24.dp),
+                    modifier = Modifier.fillMaxWidth(0.92f),
+                    shape = RoundedCornerShape(28.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 24.dp, horizontal = 16.dp),
+                            .padding(vertical = 32.dp, horizontal = 24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        BmiGaugeMeter(
-                            bmi = data.bmi,
-                            status = data.status
+                        // Big BMI Value
+                        Text(
+                            text = String.format(Locale.US, "%.1f", data.bmi),
+                            fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                            fontSize = 60.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF332255)
                         )
 
-                        if (data.risk.isNotBlank()) {
-                            Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        // User Info Subtitle
+                        Text(
+                            text = "${weight}kg | ${height}cm | ${age}yr old",
+                            fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                            fontSize = 14.sp,
+                            color = Color(0xFF8E8E93)
+                        )
+
+                        Spacer(modifier = Modifier.height(32.dp))
+
+                        // Linear BMI Bar Indicator with Slider Thumb
+                        BmiLinearBarIndicator(bmi = data.bmi)
+
+                        Spacer(modifier = Modifier.height(32.dp))
+
+                        // Status Text
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Text(
-                                text = "ریسک: ${data.risk}",
+                                text = "You are ",
                                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
-                                fontSize = 15.sp,
-                                color = Color(0xFF757575)
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = Color(0xFF2B2B2B)
+                            )
+                            Text(
+                                text = data.status,
+                                fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = statusColor
+                            )
+                        }
+
+                        if (data.risk.isNotBlank()) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "Risk: ${data.risk}",
+                                fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                                fontSize = 13.sp,
+                                color = Color(0xFF8E8E93)
                             )
                         }
                     }
                 }
+
+                Spacer(modifier = Modifier.height(28.dp))
+
+                // Ideal Weight Calculation Text
+                val heightM = height / 100.0
+                val idealWeight = 21.75 * heightM * heightM
+                Text(
+                    text = "Your ideal weight is ${String.format(Locale.US, "%.0f", idealWeight)}kg",
+                    fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF2B2B2B)
+                )
             }
         }
 
+        // Bottom Navigation Bar
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -133,259 +215,113 @@ fun finalScreen(age: Int, weight: Int, height: Int, navController: NavHostContro
             verticalArrangement = Arrangement.Bottom,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Button(
-                onClick = {
-                    isLoading = true
-                    scope.launch {
-                        ApiRepository.safeGetBmi {
-                            RetrofitInstance.api.getBmi(
-                                age = age, weight = weight, height = height
-                            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Prev Button
+                OutlinedButton(
+                    onClick = {
+                        navController?.popBackStack()
+                    },
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = Color(0xFFFC8D93)
+                    ),
+                    border = BorderStroke(2.dp, Color(0xFFFC8D93)),
+                    shape = RoundedCornerShape(25.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(54.dp)
+                ) {
+                    Text(
+                        "قبلی",
+                        fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                // Restart Button
+                Button(
+                    onClick = {
+                        navController?.navigate("genderScreen") {
+                            popUpTo(0)
                         }
-                            .onSuccess { response ->
-                                bmiResult = response
-                                isLoading = false
-                            }
-                            .onFailure {
-                                bmiResult = null
-                                isLoading = false
-                            }
-                    }
-                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFFC8D93),
-                    contentColor = Color.White
-                ),
-                shape = RoundedCornerShape(25.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(54.dp)
-            ) {
-                Text(
-                    "دریافت نتیجه BMI",
-                    fontFamily = FontFamily(Font(R.font.peyda_reg)),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-            Spacer(Modifier.height(12.dp))
-            OutlinedButton(
-                onClick = {
-                    navController.navigate("genderScreen")
-                },
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = Color(0xFFFC8D93)
-                ),
-                border = BorderStroke(2.dp, Color(0xFFFC8D93)),
-                shape = RoundedCornerShape(25.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(54.dp)
-            ) {
-                Text(
-                    "بازگشت",
-                    fontFamily = FontFamily(Font(R.font.peyda_reg)),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFFC8D93),
+                        contentColor = Color.White
+                    ),
+                    shape = RoundedCornerShape(25.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(54.dp)
+                ) {
+                    Text(
+                        "شروع مجدد",
+                        fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-fun BmiGaugeMeter(
+fun BmiLinearBarIndicator(
     bmi: Float,
-    status: String,
     modifier: Modifier = Modifier
 ) {
-    val statusColor = when {
-        bmi < 18.5f -> Color(0xFF007AFF)
-        bmi <= 25.5f -> Color(0xFF00B050)
-        else -> Color(0xFFFF3B30)
+    val targetFraction = remember(bmi) {
+        ((bmi - 15f) / (40f - 15f)).coerceIn(0.02f, 0.98f)
     }
 
-
-    val rotationAngle = remember(bmi) {
-        when {
-            bmi <= 15.0f -> 0f
-            bmi <= 18.5f -> ((bmi - 15.0f) / 3.5f) * 54f
-            bmi <= 25.5f -> 60f + ((bmi - 18.5f) / 7.0f) * 60f
-            bmi <= 40.0f -> 126f + ((bmi - 25.5f) / 14.5f) * 54f
-            else -> 180f
-        }
-    }
-
-    val animatedRotation by animateFloatAsState(
-        targetValue = rotationAngle,
+    val animatedFraction by animateFloatAsState(
+        targetValue = targetFraction,
         animationSpec = tween(durationMillis = 1000, easing = FastOutSlowInEasing),
-        label = "NeedleRotation"
+        label = "BmiBarFraction"
     )
 
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(28.dp),
+        contentAlignment = Alignment.Center
     ) {
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(0.9f)
-                .padding(horizontal = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "Underweight",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                color = Color(0xFF757575)
-            )
-            Text(
-                text = "Normal",
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFF00B050)
-            )
-            Text(
-                text = "Overweight",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                color = Color(0xFF757575)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-
         Canvas(
             modifier = Modifier
-                .fillMaxWidth(0.88f)
-                .height(140.dp)
+                .fillMaxWidth()
+                .height(10.dp)
         ) {
             val width = size.width
             val height = size.height
-            val centerX = width / 2f
-            val centerY = height * 0.96f
-            val radius = minOf(width / 2f, height) * 0.88f
-            val strokeWidth = radius * 0.28f
 
-            val arcBounds = Rect(
-                left = centerX - radius,
-                top = centerY - radius,
-                right = centerX + radius,
-                bottom = centerY + radius
-            )
+            val w1 = width * 0.22f // Blue
+            val w2 = width * 0.35f // Green
+            val w3 = width * 0.25f // Yellow
+            val w4 = width - w1 - w2 - w3 // Red
 
-
-            drawArc(
-                color = Color(0xFF007AFF),
-                startAngle = 180f,
-                sweepAngle = 54f,
-                useCenter = false,
-                topLeft = Offset(arcBounds.left, arcBounds.top),
-                size = Size(arcBounds.width, arcBounds.height),
-                style = Stroke(width = strokeWidth, cap = StrokeCap.Butt)
-            )
-
-
-            drawArc(
-                color = Color(0xFF00B050),
-                startAngle = 240f,
-                sweepAngle = 60f,
-                useCenter = false,
-                topLeft = Offset(arcBounds.left, arcBounds.top),
-                size = Size(arcBounds.width, arcBounds.height),
-                style = Stroke(width = strokeWidth, cap = StrokeCap.Butt)
-            )
-
-
-            drawArc(
-                color = Color(0xFFFF3B30),
-                startAngle = 306f,
-                sweepAngle = 54f,
-                useCenter = false,
-                topLeft = Offset(arcBounds.left, arcBounds.top),
-                size = Size(arcBounds.width, arcBounds.height),
-                style = Stroke(width = strokeWidth, cap = StrokeCap.Butt)
-            )
-
-
-            val hubRadius = radius * 0.35f
-            drawArc(
-                color = Color(0xFFE0E0E0),
-                startAngle = 180f,
-                sweepAngle = 180f,
-                useCenter = true,
-                topLeft = Offset(centerX - hubRadius, centerY - hubRadius),
-                size = Size(hubRadius * 2, hubRadius * 2)
-            )
-
-
-            rotate(degrees = animatedRotation, pivot = Offset(centerX, centerY)) {
-                val needleLength = radius * 0.85f
-                val baseWidth = 14f
-
-                val needlePath = Path().apply {
-                    moveTo(centerX - needleLength, centerY)
-                    lineTo(centerX, centerY - baseWidth / 2f)
-                    lineTo(centerX, centerY + baseWidth / 2f)
-                    close()
-                }
-
-                drawPath(path = needlePath, color = Color(0xFF2B2B2B))
-                drawCircle(color = Color(0xFF2B2B2B), radius = baseWidth * 0.75f, center = Offset(centerX, centerY))
-                drawCircle(color = Color.White, radius = baseWidth * 0.35f, center = Offset(centerX, centerY))
-            }
+            // Draw rounded segmented track
+            drawRect(color = Color(0xFF007AFF), topLeft = Offset(0f, 0f), size = Size(w1, height))
+            drawRect(color = Color(0xFF00B050), topLeft = Offset(w1, 0f), size = Size(w2, height))
+            drawRect(color = Color(0xFFFFCC00), topLeft = Offset(w1 + w2, 0f), size = Size(w3, height))
+            drawRect(color = Color(0xFFFF3B30), topLeft = Offset(w1 + w2 + w3, 0f), size = Size(w4, height))
         }
 
-
-        Row(
+        // Slider Thumb / Indicator
+        Box(
             modifier = Modifier
-                .fillMaxWidth(0.82f)
-                .padding(horizontal = 4.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text("17", fontSize = 10.sp, color = Color(0xFF8E8E93))
-            Text("18.5", fontSize = 10.sp, color = Color(0xFF8E8E93))
-            Text("25.5", fontSize = 10.sp, color = Color(0xFF8E8E93))
-            Text("40", fontSize = 10.sp, color = Color(0xFF8E8E93))
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-
-        Text(
-            text = status,
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color(0xFF2B2B2B)
-        )
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
+                .fillMaxWidth()
+                .height(28.dp),
+            contentAlignment = Alignment.CenterStart
         ) {
             Box(
                 modifier = Modifier
-                    .size(14.dp)
-                    .background(statusColor, shape = CircleShape)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = String.format(Locale.US, "%.1f", bmi),
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = statusColor
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                text = "BMI",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                color = statusColor
+                    .padding(start = (animatedFraction * 300).dp)
+                    .size(width = 6.dp, height = 24.dp)
+                    .background(Color(0xFFFF9500), shape = RoundedCornerShape(3.dp))
             )
         }
     }
@@ -398,31 +334,6 @@ fun FinalScreenPreview() {
         modifier = Modifier.fillMaxSize(),
         color = Color(0xFFF7F8FC)
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 24.dp, horizontal = 16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    BmiGaugeMeter(
-                        bmi = 21.0f,
-                        status = "Normal"
-                    )
-                }
-            }
-        }
+        finalScreen(age = 34, weight = 90, height = 175)
     }
 }
-
