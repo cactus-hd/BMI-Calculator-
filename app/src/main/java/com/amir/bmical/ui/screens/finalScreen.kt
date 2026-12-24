@@ -41,13 +41,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.drawText
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,8 +54,6 @@ import com.amir.bmical.utils.ApiRepository
 import com.amir.bmical.utils.RetrofitInstance
 import kotlinx.coroutines.launch
 import java.util.Locale
-import kotlin.math.cos
-import kotlin.math.sin
 
 @Composable
 fun finalScreen(age: Int, weight: Int, height: Int) {
@@ -113,10 +108,16 @@ fun finalScreen(age: Int, weight: Int, height: Int) {
                             bmi = data.bmi,
                             status = data.status
                         )
-                        Spacer(modifier = Modifier.height(24.dp))
-                        Text(data.risk)
 
-
+                        if (data.risk.isNotBlank()) {
+                            Spacer(modifier = Modifier.height(16.dp))
+                            Text(
+                                text = "ریسک: ${data.risk}",
+                                fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                                fontSize = 15.sp,
+                                color = Color(0xFF757575)
+                            )
+                        }
                     }
                 }
             }
@@ -178,39 +179,69 @@ fun BmiGaugeMeter(
         else -> Color(0xFFFF3B30)
     }
 
-    val targetAngle = remember(bmi) {
+
+    val rotationAngle = remember(bmi) {
         when {
-            bmi <= 15.0f -> 180f
-            bmi <= 18.5f -> 180f + ((bmi - 15.0f) / (18.5f - 15.0f)) * 53f
-            bmi <= 25.5f -> 240f + ((bmi - 18.5f) / (25.5f - 18.5f)) * 60f
-            bmi <= 40.0f -> 307f + ((bmi - 25.5f) / (40.0f - 25.5f)) * 53f
-            else -> 360f
+            bmi <= 15.0f -> 0f
+            bmi <= 18.5f -> ((bmi - 15.0f) / 3.5f) * 54f
+            bmi <= 25.5f -> 60f + ((bmi - 18.5f) / 7.0f) * 60f
+            bmi <= 40.0f -> 126f + ((bmi - 25.5f) / 14.5f) * 54f
+            else -> 180f
         }
     }
 
-    val animatedAngle by animateFloatAsState(
-        targetValue = targetAngle,
+    val animatedRotation by animateFloatAsState(
+        targetValue = rotationAngle,
         animationSpec = tween(durationMillis = 1000, easing = FastOutSlowInEasing),
-        label = "NeedleAngle"
+        label = "NeedleRotation"
     )
-
-    val textMeasurer = rememberTextMeasurer()
 
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(0.9f)
+                .padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Underweight",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                color = Color(0xFF757575)
+            )
+            Text(
+                text = "Normal",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF00B050)
+            )
+            Text(
+                text = "Overweight",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                color = Color(0xFF757575)
+            )
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+
         Canvas(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(210.dp)
+                .fillMaxWidth(0.88f)
+                .height(140.dp)
         ) {
             val width = size.width
             val height = size.height
             val centerX = width / 2f
-            val centerY = height * 0.82f
-            val radius = minOf(width / 2f, height) * 0.62f
-            val strokeWidth = radius * 0.32f
+            val centerY = height * 0.96f
+            val radius = minOf(width / 2f, height) * 0.88f
+            val strokeWidth = radius * 0.28f
 
             val arcBounds = Rect(
                 left = centerX - radius,
@@ -223,7 +254,7 @@ fun BmiGaugeMeter(
             drawArc(
                 color = Color(0xFF007AFF),
                 startAngle = 180f,
-                sweepAngle = 53f,
+                sweepAngle = 54f,
                 useCenter = false,
                 topLeft = Offset(arcBounds.left, arcBounds.top),
                 size = Size(arcBounds.width, arcBounds.height),
@@ -244,8 +275,8 @@ fun BmiGaugeMeter(
 
             drawArc(
                 color = Color(0xFFFF3B30),
-                startAngle = 307f,
-                sweepAngle = 53f,
+                startAngle = 306f,
+                sweepAngle = 54f,
                 useCenter = false,
                 topLeft = Offset(arcBounds.left, arcBounds.top),
                 size = Size(arcBounds.width, arcBounds.height),
@@ -253,63 +284,7 @@ fun BmiGaugeMeter(
             )
 
 
-            val outerLabelRadius = radius + strokeWidth * 1.18f
-
-
-            val uwRad = Math.toRadians(195.0).toFloat()
-            val uwX = centerX + outerLabelRadius * cos(uwRad)
-            val uwY = centerY + outerLabelRadius * sin(uwRad)
-            val uwText = textMeasurer.measure(
-                text = AnnotatedString("Underweight"),
-                style = TextStyle(color = Color(0xFF757575), fontSize = 11.sp, fontWeight = FontWeight.Medium)
-            )
-            drawText(uwText, topLeft = Offset(uwX - uwText.size.width / 2f, uwY - uwText.size.height / 2f))
-
-
-            val normRad = Math.toRadians(270.0).toFloat()
-            val normX = centerX + outerLabelRadius * cos(normRad)
-            val normY = centerY + outerLabelRadius * sin(normRad)
-            val normText = textMeasurer.measure(
-                text = AnnotatedString("Normal"),
-                style = TextStyle(color = Color(0xFF00B050), fontSize = 13.sp, fontWeight = FontWeight.Bold)
-            )
-            drawText(normText, topLeft = Offset(normX - normText.size.width / 2f, normY - normText.size.height * 1.1f))
-
-
-            val owRad = Math.toRadians(345.0).toFloat()
-            val owX = centerX + outerLabelRadius * cos(owRad)
-            val owY = centerY + outerLabelRadius * sin(owRad)
-            val owText = textMeasurer.measure(
-                text = AnnotatedString("Overweight"),
-                style = TextStyle(color = Color(0xFF757575), fontSize = 11.sp, fontWeight = FontWeight.Medium)
-            )
-            drawText(owText, topLeft = Offset(owX - owText.size.width / 2f, owY - owText.size.height / 2f))
-
-            val tickRadius = radius - strokeWidth * 0.95f
-            val tickStyle = TextStyle(color = Color(0xFF8E8E93), fontSize = 10.sp, fontWeight = FontWeight.Medium)
-
-
-            val rad17 = Math.toRadians(182.0).toFloat()
-            val t17 = textMeasurer.measure("17", style = tickStyle)
-            drawText(t17, topLeft = Offset(centerX + tickRadius * cos(rad17) - t17.size.width / 2f, centerY + tickRadius * sin(rad17) - t17.size.height / 2f))
-
-
-            val rad18 = Math.toRadians(236.5).toFloat()
-            val t18 = textMeasurer.measure("18.5", style = tickStyle)
-            drawText(t18, topLeft = Offset(centerX + tickRadius * cos(rad18) - t18.size.width / 2f, centerY + tickRadius * sin(rad18) - t18.size.height / 2f))
-
-
-            val rad25 = Math.toRadians(303.5).toFloat()
-            val t25 = textMeasurer.measure("25.5", style = tickStyle)
-            drawText(t25, topLeft = Offset(centerX + tickRadius * cos(rad25) - t25.size.width / 2f, centerY + tickRadius * sin(rad25) - t25.size.height / 2f))
-
-
-            val rad40 = Math.toRadians(358.0).toFloat()
-            val t40 = textMeasurer.measure("40", style = tickStyle)
-            drawText(t40, topLeft = Offset(centerX + tickRadius * cos(rad40) - t40.size.width / 2f, centerY + tickRadius * sin(rad40) - t40.size.height / 2f))
-
-
-            val hubRadius = radius * 0.36f
+            val hubRadius = radius * 0.35f
             drawArc(
                 color = Color(0xFFE0E0E0),
                 startAngle = 180f,
@@ -320,31 +295,37 @@ fun BmiGaugeMeter(
             )
 
 
-            val needleRad = Math.toRadians(animatedAngle.toDouble()).toFloat()
-            val needleLength = radius * 0.88f
-            val tipX = centerX + needleLength * cos(needleRad)
-            val tipY = centerY + needleLength * sin(needleRad)
+            rotate(degrees = animatedRotation, pivot = Offset(centerX, centerY)) {
+                val needleLength = radius * 0.85f
+                val baseWidth = 14f
 
-            val baseWidth = 16f
-            val perpAngle = needleRad + Math.PI.toFloat() / 2f
-            val leftBaseX = centerX + (baseWidth / 2f) * cos(perpAngle)
-            val leftBaseY = centerY + (baseWidth / 2f) * sin(perpAngle)
-            val rightBaseX = centerX - (baseWidth / 2f) * cos(perpAngle)
-            val rightBaseY = centerY - (baseWidth / 2f) * sin(perpAngle)
+                val needlePath = Path().apply {
+                    moveTo(centerX - needleLength, centerY)
+                    lineTo(centerX, centerY - baseWidth / 2f)
+                    lineTo(centerX, centerY + baseWidth / 2f)
+                    close()
+                }
 
-            val needlePath = Path().apply {
-                moveTo(tipX, tipY)
-                lineTo(leftBaseX, leftBaseY)
-                lineTo(rightBaseX, rightBaseY)
-                close()
+                drawPath(path = needlePath, color = Color(0xFF2B2B2B))
+                drawCircle(color = Color(0xFF2B2B2B), radius = baseWidth * 0.75f, center = Offset(centerX, centerY))
+                drawCircle(color = Color.White, radius = baseWidth * 0.35f, center = Offset(centerX, centerY))
             }
-
-            drawPath(path = needlePath, color = Color(0xFF2B2B2B))
-            drawCircle(color = Color(0xFF2B2B2B), radius = baseWidth * 0.75f, center = Offset(centerX, centerY))
-            drawCircle(color = Color.White, radius = baseWidth * 0.35f, center = Offset(centerX, centerY))
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(0.82f)
+                .padding(horizontal = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text("17", fontSize = 10.sp, color = Color(0xFF8E8E93))
+            Text("18.5", fontSize = 10.sp, color = Color(0xFF8E8E93))
+            Text("25.5", fontSize = 10.sp, color = Color(0xFF8E8E93))
+            Text("40", fontSize = 10.sp, color = Color(0xFF8E8E93))
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
 
 
         Text(
