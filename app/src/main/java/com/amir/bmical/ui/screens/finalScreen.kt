@@ -97,7 +97,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Title Header
+
             Text(
                 text = "Your BMI",
                 fontFamily = FontFamily(Font(R.font.peyda_reg)),
@@ -115,13 +115,13 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
 
             bmiResult?.data?.let { data ->
                 val statusColor = when {
-                    data.bmi < 18.5f -> Color(0xFF007AFF) // Blue
-                    data.bmi <= 25.0f -> Color(0xFF00B050) // Green
-                    data.bmi <= 30.0f -> Color(0xFFFFCC00) // Yellow/Orange
-                    else -> Color(0xFFFF3B30) // Red
+                    data.bmi < 18.5f -> Color(0xFF007AFF)
+                    data.bmi <= 25.0f -> Color(0xFF00B050)
+                    data.bmi <= 30.0f -> Color(0xFFFFCC00)
+                    else -> Color(0xFFFF3B30)
                 }
 
-                // Main Result Card
+
                 Card(
                     modifier = Modifier.fillMaxWidth(0.92f),
                     shape = RoundedCornerShape(28.dp),
@@ -134,7 +134,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
                             .padding(vertical = 32.dp, horizontal = 24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        // Big BMI Value
+
                         Text(
                             text = String.format(Locale.US, "%.1f", data.bmi),
                             fontFamily = FontFamily(Font(R.font.peyda_reg)),
@@ -145,7 +145,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        // User Info Subtitle
+
                         Text(
                             text = "${weight}kg | ${height}cm | ${age}yr old",
                             fontFamily = FontFamily(Font(R.font.peyda_reg)),
@@ -155,12 +155,12 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
 
                         Spacer(modifier = Modifier.height(32.dp))
 
-                        // Linear BMI Bar Indicator with Slider Thumb
+
                         BmiLinearBarIndicator(bmi = data.bmi)
 
                         Spacer(modifier = Modifier.height(32.dp))
 
-                        // Status Text
+
                         Row(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -194,7 +194,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
 
                 Spacer(modifier = Modifier.height(28.dp))
 
-                // Ideal Weight Calculation Text
+
                 val heightM = height / 100.0
                 val idealWeight = 21.75 * heightM * heightM
                 Text(
@@ -207,7 +207,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
             }
         }
 
-        // Bottom Navigation Bar
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -219,7 +219,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Prev Button
+
                 OutlinedButton(
                     onClick = {
                         navController?.popBackStack()
@@ -241,7 +241,7 @@ fun finalScreen(age: Int = 34, weight: Int = 90, height: Int = 175, navControlle
                     )
                 }
 
-                // Restart Button
+
                 Button(
                     onClick = {
                         navController?.navigate("genderScreen") {
@@ -298,19 +298,19 @@ fun BmiLinearBarIndicator(
             val width = size.width
             val height = size.height
 
-            val w1 = width * 0.22f // Blue
-            val w2 = width * 0.35f // Green
-            val w3 = width * 0.25f // Yellow
-            val w4 = width - w1 - w2 - w3 // Red
+            val w1 = width * 0.22f
+            val w2 = width * 0.35f
+            val w3 = width * 0.25f
+            val w4 = width - w1 - w2 - w3
 
-            // Draw rounded segmented track
+
             drawRect(color = Color(0xFF007AFF), topLeft = Offset(0f, 0f), size = Size(w1, height))
             drawRect(color = Color(0xFF00B050), topLeft = Offset(w1, 0f), size = Size(w2, height))
             drawRect(color = Color(0xFFFFCC00), topLeft = Offset(w1 + w2, 0f), size = Size(w3, height))
             drawRect(color = Color(0xFFFF3B30), topLeft = Offset(w1 + w2 + w3, 0f), size = Size(w4, height))
         }
 
-        // Slider Thumb / Indicator
+
         Box(
             modifier = Modifier
                 .fillMaxWidth()
