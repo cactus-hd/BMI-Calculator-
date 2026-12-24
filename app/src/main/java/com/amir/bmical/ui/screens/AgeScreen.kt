@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,9 +23,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.amir.bmical.R
@@ -47,7 +50,7 @@ fun ageScreen(navController: NavHostController) {
 
             Text(text = "سن خود را وارد کنید:")
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(15.dp))
 
             TextField(
                 value = age,
@@ -57,13 +60,29 @@ fun ageScreen(navController: NavHostController) {
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
                     focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent
+                    unfocusedIndicatorColor = Color.Transparent,
+                    cursorColor = Color.Black,
+                    focusedLabelColor = Color.Transparent
                 ),
-
+                singleLine = true,
+                modifier = Modifier.clip(RoundedCornerShape(25.dp)),
+                label = {Text("۱۹ برای مثال", fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                    style = TextStyle(
+                        textDirection = TextDirection.Rtl
+                    ))}
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
+
+
+        }
+        Column(
+            modifier = Modifier.fillMaxSize().padding(vertical = 40.dp),
+            verticalArrangement = Arrangement.Bottom,
+            horizontalAlignment = Alignment.CenterHorizontally
+
+        ) {
             Button(
                 onClick = {
                     val ageInt = age.toIntOrNull()
@@ -71,11 +90,19 @@ fun ageScreen(navController: NavHostController) {
                         navController.navigate("weightScreen/$ageInt")
                     }
                 },
-                modifier = Modifier.clip(RoundedCornerShape(25.dp))
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFFC8D93),
+                    //contentColor = Color.White
+                ),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.clip(RoundedCornerShape(25.dp)).fillMaxWidth()
             ) {
-                Text("بعدی", fontFamily = FontFamily(Font(R.font.peyda_reg)))
+                Text(
+                    "بعدی",
+                    fontFamily = FontFamily(Font(R.font.peyda_reg)),
+                    modifier = Modifier.padding(10.dp)
+                )
             }
-
         }
     }
 
